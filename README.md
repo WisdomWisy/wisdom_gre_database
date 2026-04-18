@@ -1,8 +1,9 @@
 # GRE Vocabulary Database Builder
 
-Ce projet contient deux scripts Python asynchrones conçus pour générer et enrichir une base de données de vocabulaire premium de type GRE :
+Ce projet contient trois scripts Python asynchrones conçus pour générer et enrichir une base de données de vocabulaire premium de type GRE :
 1. **`gre_builder_ultimate.py`** : Prend en entrée une liste de mots bruts, utilise l'API OpenAI (GPT-4o) pour extraire des définitions structurées, la phonétique, des traductions, des concepts mnémotechniques et l'étymologie, tout en générant des fichiers audios natifs de haute qualité (TTS) grâce à l'API ElevenLabs.
 2. **`gre_enricher.py`** : Enrichit la base pré-existante avec des cas de pratique directement formatés pour des exercices GRE officiels (Text Completions de 1 à 3 trous, et Sentence Equivalence) en y incluant les bonnes réponses et des mots perturbateurs (distractors) de haut niveau.
+3. **`gre_gap_analyzer.py`** : Analyse la base pour extraire tout le vocabulaire généré (perturbateurs et synonymes), le compare avec les mots déjà possédés, et exporte la différence. Idéal pour faire grandir la BDD organiquement.
 
 ## 🌟 Fonctionnalités Principales
 - **Traitement Asynchrone** : Exécution rapide et simultanée des requêtes avec limitation de la concurrence pour respecter les quotas des APIs `(asyncio, aiohttp, aiofiles, tqdm)`.
@@ -76,6 +77,13 @@ Une fois la base de données initialisée, vous pouvez générer les exemples d'
 ```bash
 python gre_enricher.py
 ```
+
+### Étape 3 : Gap Analysis (Croissance organique)
+Si vous souhaitez récolter tous les mots piégeurs (distractors) que l'IA a inventés pour les exercices et qui ne sont **pas** encore dans votre BDD principale, exécutez le script d'analyse :
+```bash
+python gre_gap_analyzer.py
+```
+Cela créera le fichier `gap_words_list.txt`. Vous pourrez copier ces nouveaux mots vers votre `initial_words_list.txt` pour relancer l'Étape 1 et obtenir ainsi une base infiniment grandissante de vocabulaire GRE.
 
 ### Fichiers de sortie :
 - **`gre_database_premium.json`** : Contient tous les objets JSON de votre base de dictionnaire avec toutes les métadonnées et la section `practice_questions`. 
