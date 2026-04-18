@@ -1,0 +1,6 @@
+.env
+__pycache__/
+*.pyc
+audio/
+gre_database_premium.json.tmp
+venv/
