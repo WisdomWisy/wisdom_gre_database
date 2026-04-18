@@ -1,13 +1,15 @@
 # GRE Vocabulary Database Builder
 
-Ce projet est un script Python asynchrone conçu pour générer une base de données de vocabulaire premium de type GRE. Il prend en entrée une liste de mots bruts, utilise l'API OpenAI (GPT-4o) pour extraire des définitions structurées, la phonétique, des traductions, des concepts mnémotechniques et l'étymologie, tout en générant des fichiers audios natifs de haute qualité (TTS) grâce à l'API ElevenLabs.
+Ce projet contient deux scripts Python asynchrones conçus pour générer et enrichir une base de données de vocabulaire premium de type GRE :
+1. **`gre_builder_ultimate.py`** : Prend en entrée une liste de mots bruts, utilise l'API OpenAI (GPT-4o) pour extraire des définitions structurées, la phonétique, des traductions, des concepts mnémotechniques et l'étymologie, tout en générant des fichiers audios natifs de haute qualité (TTS) grâce à l'API ElevenLabs.
+2. **`gre_enricher.py`** : Enrichit la base pré-existante avec des cas de pratique directement formatés pour des exercices GRE officiels (Text Completions de 1 à 3 trous, et Sentence Equivalence) en y incluant les bonnes réponses et des mots perturbateurs (distractors) de haut niveau.
 
 ## 🌟 Fonctionnalités Principales
-- **Traitement Asynchrone** : Exécution rapide et simultanée des requêtes avec limitation de la concurrence pour respecter les quotas des APIs `(asyncio, aiohttp, aiofiles)`.
+- **Traitement Asynchrone** : Exécution rapide et simultanée des requêtes avec limitation de la concurrence pour respecter les quotas des APIs `(asyncio, aiohttp, aiofiles, tqdm)`.
 - **Auto-Correction** : Corrige automatiquement l'orthographe en cas de faute de frappe dans la liste de mots fournie de baser.
-- **Reprise Automatique (Resilience)** : Si le script est coupé (erreur réseau, quotas api dépassés, annulation), il ignore automatiquement les mots déjà traités pour reprendre là où il s'est arrêté lors de la relance.
+- **Reprise Automatique (Resilience)** : Si un script est coupé (erreur réseau, quotas api dépassés, annulation), il ignore automatiquement les mots déjà traités pour reprendre là où il s'est arrêté.
 - **Sécurité des données** : Protège contre la corruption JSON en sauvegardant atomiquement via un fichier temporaire.
-- **Interface Console** : Logs enrichis et clairs utilisant la bibliothèque `rich`.
+- **Interface Console** : Logs enrichis et clairs (barres de progression via `tqdm_asyncio` pour la partie enrichissement).
 
 ## ⚙️ Prérequis
 
@@ -69,6 +71,12 @@ Lancez simplement le script avec Python :
 python gre_builder_ultimate.py
 ```
 
+### Étape 2 : Enrichissement des mots en Exercices (Text Completion & Sentence Equivalence)
+Une fois la base de données initialisée, vous pouvez générer les exemples d'examens (avec bonnes et mauvaises réponses) avec le second script :
+```bash
+python gre_enricher.py
+```
+
 ### Fichiers de sortie :
-- **`gre_database_premium.json`** : Contient tous les objets JSON de votre base de dictionnaire avec toutes les métadonnées. 
+- **`gre_database_premium.json`** : Contient tous les objets JSON de votre base de dictionnaire avec toutes les métadonnées et la section `practice_questions`. 
 - **Dossier `audio/`** : Ce répertoire sera créé automatiquement et contiendra les fichiers `.mp3` de prononciation pour chaque mot généré.
