@@ -1,6 +1,6 @@
 .env
 __pycache__/
 *.pyc
-audio/
 gre_database_premium.json.tmp
+gre_database_premium_backup.json
 venv/

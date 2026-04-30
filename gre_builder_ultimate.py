@@ -134,7 +134,7 @@ async def generate_word_details(word: str) -> dict:
     )
 
     completion = await client.beta.chat.completions.parse(
-        model="gpt-4o",
+        model="gpt-5-mini",
         messages=[
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": prompt}

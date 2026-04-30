@@ -11,6 +11,9 @@ def clean_word(word: str) -> str:
     if not word:
         return ""
     w = word.strip().lower()
+    # Si c'est une locution verbale ou une phrase (contient un espace), on l'ignore
+    if ' ' in w:
+        return ""
     # Ne conserver que les lettres alphabetiques
     w = re.sub(r'[^a-z]', '', w)
     return w

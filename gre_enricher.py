@@ -83,7 +83,7 @@ Do not include any extra text; output ONLY the JSON structure."""
 async def generate_practice_questions(target_word: str) -> GREPracticeQuestions:
     """Appelle GPT-4o pour générer les questions associées à un mot."""
     response = await client.beta.chat.completions.parse(
-        model="gpt-4o-2024-08-06",
+        model="gpt-5.1",
         messages=[
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": f"Generate GRE questions for the target word: '{target_word}'"}
